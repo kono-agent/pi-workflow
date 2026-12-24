@@ -1,5 +1,8 @@
 {
 	"name": "pi-workflow",
 	"private": true,
-	"type": "module"
+	"type": "module",
+	"pi": {
+		"extensions": ["./index.ts"]
+	}
 }
