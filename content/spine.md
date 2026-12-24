@@ -8,7 +8,8 @@
   once the owner chooses, write the brief — goals, non-goals, anti-goals, and
   the design — and iterate before building.
 - Non-trivial feature: work in a git worktree with its own branch under
-  `.worktrees/`; trivial changes work in place.
+  `../.<repo>.worktrees/`, a hidden sibling of the project root; trivial
+  changes work in place.
 - The top-level unit is the feature. Dispatch subagents for tasks that are
   well-defined or large-input-small-output.
 - Keep `.work/<feature>/state.md` — a link to the brief, decisions, rulings, and
