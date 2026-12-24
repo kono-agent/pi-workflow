@@ -51,8 +51,11 @@ if (!existsSync(REPORT_PATH)) {
 const report: {
 	workflowHasSpine: boolean;
 	principlesLoaded: boolean;
-	commentRulesLoaded: boolean;
+	commentsLoaded: boolean;
+	commentsCarryRequirement: boolean;
 	seamsLoaded: boolean;
+	sectionsInOrder: boolean;
+	commentRulesGone: boolean;
 } = JSON.parse(readFileSync(REPORT_PATH, "utf8"));
 
 const failures = Object.entries(report)
