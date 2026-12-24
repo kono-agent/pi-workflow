@@ -1,3 +1,4 @@
+// Setup: if the gitignored node_modules/@earendil-works/pi-coding-agent symlink is missing: mkdir -p node_modules/@earendil-works && ln -s /opt/node/lib/node_modules/@earendil-works/pi-coding-agent node_modules/@earendil-works/pi-coding-agent
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
@@ -38,7 +39,13 @@ try {
 	// what the probe observed.
 	await session.prompt("noop");
 } catch (error) {
-	console.error("[verify] prompt failed after the probe ran:", error);
+	// The report file's presence is the evidence the probe ran; only claim
+	// "after the probe ran" when it is there to prove it.
+	if (existsSync(REPORT_PATH)) {
+		console.error("[verify] prompt failed after the probe ran:", error);
+	} else {
+		console.error("[verify] prompt failed — probe report missing:", error);
+	}
 } finally {
 	session.dispose();
 }

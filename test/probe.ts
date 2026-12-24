@@ -7,18 +7,28 @@ export default function (pi: ExtensionAPI): void {
 	pi.on("before_agent_start", (event, ctx) => {
 		const sections = event.systemPromptOptions.sections;
 		const principles = sections["design-principles"] ?? "";
-		const principlesAt = principles.indexOf("# Design Principles");
+		// Strict h1: a substring check would also match "# Design Principles"
+		// inside "## Design Principles" (offset 1).
+		const principlesLoaded = principles.startsWith("# Design Principles");
+		// The first principle marker pins the eight principles between the h1
+		// and the Comments section.
+		const firstPrincipleAt = principles.indexOf("## Experience First");
 		const commentsAt = principles.indexOf("## Comments");
 		const seamsAt = principles.indexOf("## Seams");
 		const report = {
 			workflowHasSpine: (sections["workflow"] ?? "").includes("## Workflow"),
-			principlesLoaded: principlesAt >= 0,
+			principlesLoaded,
 			commentsLoaded: commentsAt >= 0,
 			// The requirement's distinctive phrase, not just its heading.
 			commentsCarryRequirement: principles.includes("cannot infer from the code"),
 			seamsLoaded: seamsAt >= 0,
-			// The comment-requirement section sits between the principles and the seams.
-			sectionsInOrder: principlesAt >= 0 && commentsAt > principlesAt && seamsAt > commentsAt,
+			// The eight principles sit between the h1 and Comments; Comments
+			// sits before Seams.
+			sectionsInOrder:
+				principlesLoaded &&
+				firstPrincipleAt > 0 &&
+				firstPrincipleAt < commentsAt &&
+				commentsAt < seamsAt,
 			// The generalized comment rules were replaced, not appended to.
 			commentRulesGone: !principles.includes("## Comment Rules"),
 		};
