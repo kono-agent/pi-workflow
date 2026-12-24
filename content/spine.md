@@ -12,8 +12,9 @@
   changes work in place.
 - The top-level unit is the feature. Dispatch subagents for tasks that are
   well-defined or large-input-small-output.
-- Keep `.work/<feature>/state.md` — a link to the brief, decisions, rulings, and
-  progress. A fresh context resumes from state and git alone; resume is manual.
+- Keep `.work/state.md` in the feature's worktree — a link to the brief,
+  decisions, rulings, and progress. A fresh context resumes from state and git
+  alone; resume is manual.
 - Close the feature with the project's review convention; adjudicate findings
   yourself.
 - When tooling caused friction, the closing answer includes a friction section:
