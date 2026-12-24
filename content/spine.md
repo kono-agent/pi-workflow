@@ -13,8 +13,9 @@
 - The top-level unit is the feature. Dispatch subagents for tasks that are
   well-defined or large-input-small-output.
 - Keep `.work/state.md` in the feature's worktree — a link to the brief,
-  decisions, rulings, and progress. A fresh context resumes from state and git
-  alone; resume is manual.
+  decisions, rulings, and progress. `.work/` gitignores itself if the project
+  doesn't already (repo exclude file, never a tracked `.gitignore`). A fresh
+  context resumes from state and git alone; resume is manual.
 - Close the feature with the project's review convention; adjudicate findings
   yourself.
 - When tooling caused friction, the closing answer includes a friction section:
