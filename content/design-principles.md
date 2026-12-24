@@ -131,12 +131,7 @@ triviality, not repetition. Skip the tool only for a couple of obvious edits.
   outlives the session.
 - Build the smallest script that does or proves the job, never a framework.
 
-## Comments
-
-Avoid all documentation and comments with the exception of explaining
-something that one cannot infer from the code.
-
-## Seams
+## Seam Discipline
 
 Every complex part must feel removable: its absence a registration or
 config choice, not surgery on shared machinery or on another part's code.
@@ -153,3 +148,8 @@ config choice, not surgery on shared machinery or on another part's code.
 - **Module layout.** One definition family per module. A file over 100
   lines triggers the seam judgement: one family, keep; more than one,
   split.
+
+## Comment Discipline
+
+Avoid all documentation and comments with the exception of explaining
+something that one cannot infer from the code.

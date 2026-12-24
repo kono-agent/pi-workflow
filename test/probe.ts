@@ -11,10 +11,10 @@ export default function (pi: ExtensionAPI): void {
 		// inside "## Design Principles" (offset 1).
 		const principlesLoaded = principles.startsWith("# Design Principles");
 		// The first principle marker pins the eight principles between the h1
-		// and the Comments section.
+		// and the Seam Discipline section.
 		const firstPrincipleAt = principles.indexOf("## Experience First");
-		const commentsAt = principles.indexOf("## Comments");
-		const seamsAt = principles.indexOf("## Seams");
+		const commentsAt = principles.indexOf("## Comment Discipline");
+		const seamsAt = principles.indexOf("## Seam Discipline");
 		const report = {
 			workflowHasSpine: (sections["workflow"] ?? "").includes("## Workflow"),
 			principlesLoaded,
@@ -22,13 +22,13 @@ export default function (pi: ExtensionAPI): void {
 			// The requirement's distinctive phrase, not just its heading.
 			commentsCarryRequirement: principles.includes("cannot infer from the code"),
 			seamsLoaded: seamsAt >= 0,
-			// The eight principles sit between the h1 and Comments; Comments
-			// sits before Seams.
+			// The eight principles sit between the h1 and Seam Discipline;
+			// Seam Discipline sits before Comment Discipline.
 			sectionsInOrder:
 				principlesLoaded &&
 				firstPrincipleAt > 0 &&
-				firstPrincipleAt < commentsAt &&
-				commentsAt < seamsAt,
+				firstPrincipleAt < seamsAt &&
+				seamsAt < commentsAt,
 			// The generalized comment rules were replaced, not appended to.
 			commentRulesGone: !principles.includes("## Comment Rules"),
 		};
