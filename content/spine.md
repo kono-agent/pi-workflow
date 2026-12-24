@@ -3,9 +3,10 @@
 - When a request is ambiguous or high-stakes, ask before building, until you
   reach a shared understanding of the owner's goals; gather facts from the
   environment first.
-- Non-trivial feature: propose two meaningfully different designs with what each
-  trades off; once the owner chooses, write the brief — goals, non-goals,
-  anti-goals, and the design — and iterate before building.
+- Non-trivial feature: first reach a shared understanding of the owner's goals,
+  then propose two meaningfully different designs with what each trades off;
+  once the owner chooses, write the brief — goals, non-goals, anti-goals, and
+  the design — and iterate before building.
 - Non-trivial feature: work in a git worktree with its own branch under
   `.worktrees/`; trivial changes work in place.
 - The top-level unit is the feature. Dispatch subagents for tasks that are
