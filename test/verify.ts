@@ -48,9 +48,12 @@ if (!existsSync(REPORT_PATH)) {
 	process.exit(1);
 }
 
-const report: { workflowHasSpine: boolean; principlesLoaded: boolean } = JSON.parse(
-	readFileSync(REPORT_PATH, "utf8"),
-);
+const report: {
+	workflowHasSpine: boolean;
+	principlesLoaded: boolean;
+	commentRulesLoaded: boolean;
+	seamsLoaded: boolean;
+} = JSON.parse(readFileSync(REPORT_PATH, "utf8"));
 
 const failures = Object.entries(report)
 	.filter(([, value]) => value !== true)
@@ -61,4 +64,9 @@ if (failures.length > 0) {
 	process.exit(1);
 }
 
-console.log("[verify] PASS: workflowHasSpine=true, principlesLoaded=true");
+console.log(
+	"[verify] PASS:",
+	Object.entries(report)
+		.map(([key]) => `${key}=true`)
+		.join(", "),
+);
